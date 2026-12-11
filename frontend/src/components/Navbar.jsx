@@ -2,35 +2,22 @@ import React from "react";
 
 const Navbar = ({ setIsOpen }) => {
   return (
-    <nav style={styles.nav}>
-      <h1 style={styles.logo}>FoodieApp</h1>
-      <button style={styles.menuButton} onClick={() => setIsOpen(prev => !prev)}>
-        ☰
-      </button>
-    </nav>
+    <header className="top-nav">
+      <div className="brand-section">
+        <button className="menu-toggle" onClick={() => setIsOpen((prev) => !prev)}>
+          ☰
+        </button>
+        <div>
+          <h1>FoodieApp</h1>
+          <p>Order from your favourite restaurants</p>
+        </div>
+      </div>
+      <div className="location-chip">
+        <span>📍</span>
+        <span>Bangalore</span>
+      </div>
+    </header>
   );
-};
-
-const styles = {
-  nav: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    padding: "10px 20px",
-    backgroundColor: "#ff6b01",
-    color: "white",
-  },
-  logo: {
-    fontSize: "1.5rem",
-    fontWeight: "bold",
-  },
-  menuButton: {
-    fontSize: "1.5rem",
-    background: "transparent",
-    border: "none",
-    color: "white",
-    cursor: "pointer",
-  },
 };
 
 export default Navbar;

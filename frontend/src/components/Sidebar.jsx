@@ -6,17 +6,20 @@ const Sidebar = ({ isOpen, setCurrentPage, setIsOpen, cartCount }) => {
       style={{
         position: "fixed",
         top: 0,
-        left: isOpen ? 0 : "-250px",
+        left: isOpen ? 0 : "-260px",
         height: "100%",
-        width: "250px",
+        width: "260px",
         backgroundColor: "#ff6b01",
         color: "white",
         transition: "0.3s",
-        padding: "20px",
+        padding: "24px",
         zIndex: 1000,
       }}
     >
-      <h2>FoodieApp</h2>
+      <h2 style={{ marginTop: 0 }}>FoodieApp</h2>
+      <p style={{ color: "rgba(255,255,255,0.9)", marginBottom: 24 }}>
+        Explore restaurants, menus and fast delivery.
+      </p>
       <button
         style={styles.link}
         onClick={() => {
@@ -25,6 +28,15 @@ const Sidebar = ({ isOpen, setCurrentPage, setIsOpen, cartCount }) => {
         }}
       >
         Home
+      </button>
+      <button
+        style={styles.link}
+        onClick={() => {
+          setCurrentPage("restaurants");
+          setIsOpen(false);
+        }}
+      >
+        Restaurants
       </button>
       <button
         style={styles.link}
@@ -44,6 +56,15 @@ const Sidebar = ({ isOpen, setCurrentPage, setIsOpen, cartCount }) => {
       >
         Add Food
       </button>
+      <button
+        style={styles.link}
+        onClick={() => {
+          setCurrentPage("addRestaurant");
+          setIsOpen(false);
+        }}
+      >
+        Add Restaurant
+      </button>
     </div>
   );
 };
@@ -53,13 +74,15 @@ const styles = {
     display: "block",
     width: "100%",
     margin: "10px 0",
-    padding: "10px",
+    padding: "12px 14px",
     background: "transparent",
     border: "none",
     color: "white",
     fontSize: "1rem",
     cursor: "pointer",
     textAlign: "left",
+    borderRadius: "12px",
+    transition: "background 0.2s",
   },
 };
 
